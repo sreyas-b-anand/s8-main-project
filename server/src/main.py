@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+import os
 from .config import settings
 from .routes import funding_analysis_router, rag_router, success_prediction_router
 
