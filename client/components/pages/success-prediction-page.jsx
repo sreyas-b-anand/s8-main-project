@@ -10,7 +10,7 @@ const checkSuccessPrediction = () =>
   requestSuccessPrediction({ input_data: "Example startup metrics" });
 
 export default function SuccessPredictionPage() {
-  const request = useApiRequest(checkSuccessPrediction);
+  const request = useApiRequest(checkSuccessPrediction, "Success prediction");
 
   return (
     <div className="flex flex-col gap-4">
@@ -19,7 +19,7 @@ export default function SuccessPredictionPage() {
         title="Success Prediction"
         description="Input key startup metrics and receive a predicted success percentage based on trained AI models."
       />
-      <ApiRequestStatus {...request} />
+      <ApiRequestStatus {...request} serviceName="Success prediction" />
     </div>
   );
 }

@@ -10,7 +10,7 @@ const checkRagEndpoint = () =>
   requestRagAnswer({ query: "What factors help startups succeed?" });
 
 export default function RagPage() {
-  const request = useApiRequest(checkRagEndpoint);
+  const request = useApiRequest(checkRagEndpoint, "RAG");
 
   return (
     <div className="flex flex-col gap-4">
@@ -19,7 +19,7 @@ export default function RagPage() {
         title="RAG Assistant"
         description="Ask questions and receive AI-generated answers using retrieval-augmented generation over curated startup data."
       />
-      <ApiRequestStatus {...request} />
+      <ApiRequestStatus {...request} serviceName="RAG" />
     </div>
   );
 }

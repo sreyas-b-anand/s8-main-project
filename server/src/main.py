@@ -16,6 +16,11 @@ app.add_middleware(
         settings.frontend_url_1.rstrip("/"),
         settings.frontend_url_2.rstrip("/"),
     ],
+    allow_origin_regex=(
+        r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?"
+        if settings.app_env == "development"
+        else None
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

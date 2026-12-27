@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -11,7 +12,7 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
-   
+    app_env: Literal["development", "production"] = "production"
     frontend_url_1: str
     frontend_url_2: str
 

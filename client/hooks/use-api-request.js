@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function useApiRequest(request) {
+export default function useApiRequest(request, serviceName) {
   const [result, setResult] = useState({
     status: "loading",
     error: null,
@@ -16,17 +16,22 @@ export default function useApiRequest(request) {
         await request();
 
         if (active) {
+          console.info(`[${serviceName}] API connected`);
           setResult({ status: "success", error: null });
         }
       } catch (error) {
         if (!active) return;
 
-        const detail = error.response?.data?.detail;
+        const detail = error?.response?.data?.detail;
         const message =
           typeof detail === "string"
             ? detail
-            : error.message || "The API request failed.";
+            : error?.message || "The API request failed.";
 
+        console.error(`[${serviceName}] API request failed: ${message}`, {
+          status: error?.response?.status,
+          url: error?.config?.url,
+        });
         setResult({ status: "error", error: message });
       }
     }
@@ -36,7 +41,7 @@ export default function useApiRequest(request) {
     return () => {
       active = false;
     };
-  }, [request]);
+  }, [request, serviceName]);
 
   return result;
 }

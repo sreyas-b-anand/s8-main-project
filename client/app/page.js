@@ -8,11 +8,11 @@ import { getHealth } from "@/api/endpoints";
 import useApiRequest from "@/hooks/use-api-request";
 
 export default function HomePage() {
-  const healthRequest = useApiRequest(getHealth);
+  const healthRequest = useApiRequest(getHealth, "Health");
 
   return (
     <div className="flex flex-col gap-10">
-      <ApiRequestStatus {...healthRequest} />
+      <ApiRequestStatus {...healthRequest} serviceName="Health" />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

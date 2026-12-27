@@ -15,7 +15,7 @@ const checkFundingAnalysis = () =>
   });
 
 export default function FundingAnalysisPage() {
-  const request = useApiRequest(checkFundingAnalysis);
+  const request = useApiRequest(checkFundingAnalysis, "Funding analysis");
 
   return (
     <div className="flex flex-col gap-4">
@@ -24,7 +24,7 @@ export default function FundingAnalysisPage() {
         title="Funding Analysis"
         description="Provide startup parameters and get matched with relevant investor types and potential funding opportunities."
       />
-      <ApiRequestStatus {...request} />
+      <ApiRequestStatus {...request} serviceName="Funding analysis" />
     </div>
   );
 }
