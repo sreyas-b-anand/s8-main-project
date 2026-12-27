@@ -11,9 +11,5 @@ export default function ApiRequestStatus({ status, error }) {
     );
   }
 
-  return (
-    <p role="status" className="text-xs text-muted-foreground">
-      API request completed successfully.
-    </p>
-  );
+  return null;
 }
