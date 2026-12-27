@@ -1,7 +1,7 @@
 import apiClient from "../config/client";
 
 export async function getHealth() {
-  const { data } = await apiClient.get("/health");
+  const { data } = await apiClient.get("/health", { timeout: 60000 });
   return data;
 }
 
