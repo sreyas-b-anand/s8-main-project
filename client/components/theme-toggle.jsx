@@ -1,39 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const THEME_STORAGE_KEY = "ubsp-theme";
+const THEME_CHANGE_EVENT = "ubsp-theme-change";
+const DARK_MODE_QUERY = "(prefers-color-scheme: dark)";
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return undefined;
+}
+
+function subscribeToTheme(onChange) {
+  const mediaQuery = window.matchMedia(DARK_MODE_QUERY);
+  const syncTheme = () => {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const prefersDark =
+      storedTheme === "dark" ||
+      (!storedTheme && mediaQuery.matches);
+
+    document.documentElement.classList.toggle("dark", prefersDark);
+    onChange();
+  };
+  const notifyThemeChange = () => onChange();
+
+  window.addEventListener("storage", syncTheme);
+  window.addEventListener(THEME_CHANGE_EVENT, notifyThemeChange);
+  mediaQuery.addEventListener("change", syncTheme);
+
+  return () => {
+    window.removeEventListener("storage", syncTheme);
+    window.removeEventListener(THEME_CHANGE_EVENT, notifyThemeChange);
+    mediaQuery.removeEventListener("change", syncTheme);
+  };
+}
+
 /**
- * Standalone theme toggle. Reads from localStorage on mount and
- * writes both to localStorage and the `html.dark` class directly.
+ * Standalone theme toggle. Reflects the persisted preference and writes both
+ * to localStorage and the `html.dark` class directly.
  * No prop drilling — can be placed anywhere in the tree.
  */
 export default function ThemeToggle({ className }) {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Read persisted preference, fall back to OS preference
-    const stored = localStorage.getItem("ubsp-theme");
-    const prefersDark =
-      stored === "dark" ||
-      (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-    setDark(prefersDark);
-    document.documentElement.classList.toggle("dark", prefersDark);
-    setMounted(true);
-  }, []);
+  const dark = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
 
   function toggle() {
     const next = !dark;
-    setDark(next);
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("ubsp-theme", next ? "dark" : "light");
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
   }
 
   // Avoid icon flash before mount
-  if (!mounted) {
+  if (dark === undefined) {
     return (
       <span
         className={cn(
