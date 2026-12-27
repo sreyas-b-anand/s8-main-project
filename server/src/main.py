@@ -12,7 +12,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[(settings.frontend_url_1 ) ,( settings.frontend_url_2 ) ],
+    allow_origins=[
+        settings.frontend_url_1.rstrip("/"),
+        settings.frontend_url_2.rstrip("/"),
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
