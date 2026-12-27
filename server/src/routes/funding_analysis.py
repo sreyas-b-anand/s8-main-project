@@ -1,12 +1,11 @@
 from fastapi import APIRouter
-from ..models import FundingAnalysisData, CommonResponse , FundingAnalysisRequest
+
+from ..models import CommonResponse, FundingAnalysisData, FundingAnalysisRequest
 
 funding_analysis_router = APIRouter()
 
 @funding_analysis_router.post("/")
 def get_rag(request: FundingAnalysisRequest) -> CommonResponse:
-    obj = request
-
     return CommonResponse(  message="received successfully" ,
                             success=True,
                             data=FundingAnalysisData(

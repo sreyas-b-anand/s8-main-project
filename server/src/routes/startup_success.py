@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from ..models import SuccessPredictionRequest, CommonResponse , SuccessPredictionData
+
+from ..models import CommonResponse, SuccessPredictionData, SuccessPredictionRequest
 
 success_prediction_router = APIRouter()
 

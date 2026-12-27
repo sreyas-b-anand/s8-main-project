@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from ..models import RagRequest, CommonResponse , RagData
+
+from ..models import CommonResponse, RagData, RagRequest
 
 rag_router = APIRouter()
 

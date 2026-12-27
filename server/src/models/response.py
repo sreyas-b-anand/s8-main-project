@@ -1,9 +1,7 @@
 from pydantic import BaseModel
-from typing import Generic, TypeVar
 
-T = TypeVar("T")
 
-class CommonResponse(BaseModel, Generic[T]):
+class CommonResponse[T](BaseModel):
     success: bool
     message: str
     data: T

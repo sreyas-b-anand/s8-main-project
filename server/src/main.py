@@ -1,9 +1,9 @@
-import os
-
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routes import rag_router , success_prediction_router , funding_analysis_router
+
 from .config import settings
+from .routes import funding_analysis_router, rag_router, success_prediction_router
+
 app = FastAPI(
     title="UBSP",
     description="UBSP backend server",
