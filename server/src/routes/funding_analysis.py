@@ -7,7 +7,7 @@ funding_analysis_router = APIRouter()
 def get_rag(request: FundingAnalysisRequest) -> CommonResponse:
     obj = request
 
-    return CommonResponse( message="received successfully" ,
+    return CommonResponse(  message="received successfully" ,
                             success=True,
                             data=FundingAnalysisData(
                                 funding_status="Your startup is likely to receive funding",
