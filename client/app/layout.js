@@ -39,7 +39,6 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        {/* Blocking script — prevents dark mode flash on load */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="h-full bg-background text-foreground">

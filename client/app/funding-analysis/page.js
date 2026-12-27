@@ -1,16 +1,9 @@
-import { DollarSign } from "lucide-react";
-import FeaturePlaceholder from "@/components/feature-placeholder";
+import FundingAnalysisPage from "@/components/pages/funding-analysis-page";
 
 export const metadata = {
   title: "Funding Analysis",
 };
 
-export default function FundingAnalysisPage() {
-  return (
-    <FeaturePlaceholder
-      icon={DollarSign}
-      title="Funding Analysis"
-      description="Provide startup parameters and get matched with relevant investor types and potential funding opportunities."
-    />
-  );
+export default function Page() {
+  return <FundingAnalysisPage />;
 }

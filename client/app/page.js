@@ -3,11 +3,16 @@
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "@/lib/nav";
 import FeatureCard from "@/components/feature-card";
+import ApiRequestStatus from "@/components/api-request-status";
+import { getHealth } from "@/api/endpoints";
+import useApiRequest from "@/hooks/use-api-request";
 
 export default function HomePage() {
+  const healthRequest = useApiRequest(getHealth);
+
   return (
     <div className="flex flex-col gap-10">
-      {/* Welcome */}
+      <ApiRequestStatus {...healthRequest} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -18,12 +23,12 @@ export default function HomePage() {
           Welcome to UBSP
         </h2>
         <p className="text-sm text-muted-foreground max-w-lg leading-relaxed">
-          An AI-powered toolkit for startup analysis. Explore funding opportunities,
-          predict startup success, and get instant answers through our RAG-powered assistant.
+          An AI-powered toolkit for startup analysis. Explore funding
+          opportunities, predict startup success, and get instant answers
+          through our RAG-powered assistant.
         </p>
       </motion.div>
 
-      {/* Feature grid */}
       <div>
         <motion.p
           initial={{ opacity: 0 }}
